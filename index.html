@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Birthday Notification Website</title>
+</head>
+
+<body style="text-align:center; font-family:Arial; margin-top:100px;">
+
+    <h1>🎂 Birthday Notification</h1>
+
+    <p>Select your date of birth:</p>
+
+    <input type="date" id="dob">
+    <br><br>
+
+    <button onclick="checkBirthday()">Check Birthday</button>
+
+    <h2 id="message"></h2>
+
+    <script>
+        function checkBirthday() {
+            var dob = document.getElementById("dob").value;
+
+            if (dob === "") {
+                document.getElementById("message").innerText =
+                    "Please select your birthday";
+                return;
+            }
+
+            var today = new Date();
+            var birthDate = new Date(dob);
+
+            if (
+                today.getDate() === birthDate.getDate() &&
+                today.getMonth() === birthDate.getMonth()
+            ) {
+                document.getElementById("message").innerText =
+                    "🎉 Happy Birthday! 🎂";
+            } else {
+                document.getElementById("message").innerText =
+                    "❌ Today is not your birthday";
+            }
+        }
+    </script>
+
+</body>
+</html>
